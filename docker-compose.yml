@@ -1,0 +1,47 @@
+services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: fraud-api
+
+    ports:
+      - "8001:8000"
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+    restart: unless-stopped
+
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+
+    container_name: fraud-dashboard
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      PREDICT_API_URL: "http://api:8000/predict"
+      EXPLAIN_API_URL: "http://api:8000/explain"
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    restart: unless-stopped

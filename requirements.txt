@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+scikit-learn==1.6.1
+lightgbm
+joblib
+fastapi
+uvicorn
+requests
+streamlit
+shap
+pytest
+httpx
