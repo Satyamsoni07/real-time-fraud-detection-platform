@@ -55,3 +55,6 @@ Thumbs.db
 .env.*
 # Old manual verification scripts
 manual_checks/
+# Monitoring generated outputs
+monitoring/pseudo_production_batch.csv
+monitoring/drift_report.csv
