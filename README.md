@@ -1,25 +1,10 @@
-# Real-Time Fraud Detection & Risk Intelligence Platform
+<div align="center">
 
-An end-to-end machine learning system for detecting fraudulent financial transactions, generating risk scores, explaining predictions, and monitoring production data drift.
+# 🛡️ Real-Time Fraud Detection & Risk Intelligence Platform
+
+**An end-to-end machine learning system for detecting fraudulent financial transactions, generating risk scores, explaining predictions, and monitoring production data drift.**
 
 The platform was built using the **IEEE-CIS Fraud Detection dataset** and follows a production-oriented workflow covering model development, temporal validation, explainability, API serving, containerization, cloud deployment, experiment tracking, automated testing, and drift monitoring.
-
----
-
-## Live Demo
-
-### Fraud Risk Intelligence Dashboard
-[Open Live Streamlit Application](https://alert-solace-production-c829.up.railway.app)
-
-### FastAPI Backend
-[Open Interactive API Documentation](https://real-time-fraud-detection-platform-production.up.railway.app/docs)
-
-### API Health Check
-[Check API Status](https://real-time-fraud-detection-platform-production.up.railway.app/health)
-
----
-
-## Tech Stack
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![LightGBM](https://img.shields.io/badge/Model-LightGBM-green)
@@ -29,6 +14,61 @@ The platform was built using the **IEEE-CIS Fraud Detection dataset** and follow
 ![MLflow](https://img.shields.io/badge/Experiment%20Tracking-MLflow-0194E2)
 ![Railway](https://img.shields.io/badge/Deployment-Railway-7B2CBF)
 ![Pytest](https://img.shields.io/badge/Testing-Pytest-yellow)
+
+**[🚀 Live Dashboard](https://alert-solace-production-c829.up.railway.app)** &nbsp;•&nbsp;
+**[📘 API Docs](https://real-time-fraud-detection-platform-production.up.railway.app/docs)** &nbsp;•&nbsp;
+**[💚 Health Check](https://real-time-fraud-detection-platform-production.up.railway.app/health)** &nbsp;•&nbsp;
+**[💻 Source Code](https://github.com/Satyamsoni07/real-time-fraud-detection-platform)**
+
+</div>
+
+---
+
+## 📑 Table of Contents
+
+- [Live Demo](#live-demo)
+- [What the Platform Does](#what-the-platform-does)
+- [System Architecture](#system-architecture)
+- [Dataset & Problem Formulation](#dataset--problem-formulation)
+- [Temporal Train / Validation / Test Strategy](#temporal-train--validation--test-strategy)
+- [Exploratory Data Analysis & Feature Engineering](#exploratory-data-analysis--feature-engineering)
+- [Production Preprocessing Pipeline](#production-preprocessing-pipeline)
+- [Data Leakage Prevention](#data-leakage-prevention)
+- [Model Development & Comparison](#model-development--comparison)
+- [Hyperparameter Optimization](#hyperparameter-optimization)
+- [Decision Threshold Optimization](#decision-threshold-optimization)
+- [Final Untouched Test Performance](#final-untouched-test-performance)
+- [Risk Scoring & Decision Intelligence](#risk-scoring--decision-intelligence)
+- [Probability Calibration](#probability-calibration)
+- [SHAP Explainability](#shap-explainability)
+- [MLOps & Production Engineering](#mlops--production-engineering)
+- [Automated Testing](#automated-testing)
+- [Production Data Drift Monitoring](#production-data-drift-monitoring)
+- [Containerization with Docker](#containerization-with-docker)
+- [Cloud Deployment](#cloud-deployment)
+- [Project Structure](#project-structure)
+- [Run Locally with Docker](#run-locally-with-docker)
+- [Run Automated Tests](#run-automated-tests)
+- [API Usage](#api-usage)
+- [SHAP Explanation Endpoint](#shap-explanation-endpoint)
+- [Limitations](#limitations)
+- [V2 Roadmap](#v2-roadmap)
+- [Key Engineering Takeaways](#key-engineering-takeaways)
+- [Repository](#repository)
+- [Author](#author)
+
+---
+
+## Live Demo
+
+### 🖥️ Fraud Risk Intelligence Dashboard
+[Open Live Streamlit Application](https://alert-solace-production-c829.up.railway.app)
+
+### ⚙️ FastAPI Backend
+[Open Interactive API Documentation](https://real-time-fraud-detection-platform-production.up.railway.app/docs)
+
+### 💚 API Health Check
+[Check API Status](https://real-time-fraud-detection-platform-production.up.railway.app/health)
 
 ---
 
@@ -94,7 +134,7 @@ flowchart LR
     DC --> RW
 ```
 
-### Inference Flow
+### 🔄 Inference Flow
 
 A transaction submitted through the dashboard is sent to the FastAPI backend. The backend reconstructs the production feature pipeline, including engineered features, missing-value handling, frequency encoding, and one-hot encoding.
 
@@ -102,7 +142,7 @@ The processed feature vector is passed to the tuned LightGBM classifier, which p
 
 For explainability, the API can generate transaction-level SHAP explanations showing which features pushed the model output toward fraud or genuine behavior.
 
-### MLOps Layer
+### 🧰 MLOps Layer
 
 The production system also includes:
 
@@ -118,17 +158,19 @@ The production system also includes:
 
 This project uses the **IEEE-CIS Fraud Detection dataset**, which contains transaction-level and identity-related information for online payment activity.
 
-### Dataset Scale
+### 📊 Dataset Scale
 
-- **590,540 transactions**
-- **434 merged columns** after combining transaction and identity data
-- Target variable: `isFraud`
-- Fraud rate: approximately **3.50%**
-- Genuine transactions: approximately **96.50%**
+| | |
+|---|---:|
+| **Transactions** | 590,540 |
+| **Merged columns** | 434 (after combining transaction and identity data) |
+| **Target variable** | `isFraud` |
+| **Fraud rate** | ~3.50% |
+| **Genuine transactions** | ~96.50% |
 
 This creates a strongly imbalanced binary-classification problem where overall accuracy is not an appropriate primary metric.
 
-### Problem Objective
+### 🎯 Problem Objective
 
 The goal is not simply to classify transactions as fraud or genuine.
 
@@ -152,7 +194,7 @@ Instead of randomly splitting the dataset, transactions were divided chronologic
 | Validation | 15% | 88,581 | Hyperparameter and threshold selection |
 | Test | 15% | 88,581 | Final untouched evaluation |
 
-### Why Chronological Splitting?
+### ⏱️ Why Chronological Splitting?
 
 Fraud detection is inherently time-dependent.
 
@@ -180,7 +222,7 @@ This allowed the final evaluation to measure how well the selected model general
 
 The merged IEEE-CIS dataset contains hundreds of numerical, categorical, anonymized, and heavily missing features. The analysis focused on identifying patterns that were useful for fraud detection without making unsupported assumptions about anonymized variables.
 
-### Key EDA Findings
+### 🔍 Key EDA Findings
 
 - Fraud represented only about **3.5%** of transactions, confirming a severe class imbalance.
 - `TransactionAmt` was strongly right-skewed, with substantial overlap between fraud and genuine transactions.
@@ -194,7 +236,7 @@ The merged IEEE-CIS dataset contains hundreds of numerical, categorical, anonymi
 - Several anonymized `V` and `C` variables showed meaningful association with the fraud target.
 - `TransactionDT` behaved as elapsed time rather than a true calendar timestamp, so it was used only to derive relative temporal features.
 
-### Engineered Features
+### 🛠️ Engineered Features
 
 Four additional features were created:
 
@@ -244,15 +286,13 @@ OneHotEncoder(handle_unknown="ignore")
 
 which allows the production system to handle unseen categories without failing.
 
-### Final Model Input
+### 🧮 Final Model Input
 
-After preprocessing:
-
-```text
-Original raw features     → 432
-Engineered features       → 4
-Processed model features  → 497
-```
+| | |
+|---|---:|
+| Original raw features | 432 |
+| Engineered features | 4 |
+| **Processed model features** | **497** |
 
 The resulting feature matrix was stored as a sparse representation to reduce memory usage.
 
@@ -262,12 +302,12 @@ The resulting feature matrix was stored as a sparse representation to reduce mem
 
 Several safeguards were used to avoid leaking future information into model development:
 
-- chronological train/validation/test splitting,
-- numerical medians fitted only on training data,
-- frequency maps calculated only on training data,
-- one-hot encoder fitted only on training categories,
-- validation data used for model and threshold selection,
-- final test data kept untouched until the final evaluation.
+- ✅ chronological train/validation/test splitting
+- ✅ numerical medians fitted only on training data
+- ✅ frequency maps calculated only on training data
+- ✅ one-hot encoder fitted only on training categories
+- ✅ validation data used for model and threshold selection
+- ✅ final test data kept untouched until the final evaluation
 
 The same saved preprocessing objects are reused during API inference, ensuring that production transactions undergo the exact transformations used during model development.
 
@@ -277,7 +317,7 @@ The same saved preprocessing objects are reused during API inference, ensuring t
 
 Multiple models were evaluated to establish progressively stronger baselines and compare performance on the same chronological validation split.
 
-### Models Evaluated
+### 🏆 Models Evaluated
 
 | Model | Validation PR-AUC | Validation ROC-AUC | Validation F1 |
 |---|---:|---:|---:|
@@ -286,7 +326,7 @@ Multiple models were evaluated to establish progressively stronger baselines and
 | Random Forest | 0.4514 | 0.8655 | 0.3436 |
 | CatBoost | 0.5122 | 0.8794 | 0.4495 |
 | XGBoost | 0.5618 | 0.9076 | 0.4955 |
-| LightGBM | 0.5706 | 0.9135 | 0.5053 |
+| **LightGBM** | **0.5706** | **0.9135** | **0.5053** |
 
 LightGBM produced the strongest baseline performance and was selected for hyperparameter optimization.
 
@@ -365,11 +405,11 @@ The final tuned LightGBM model was evaluated once on the last chronological 15% 
 
 | Metric | Test Result |
 |---|---:|
-| Precision | **0.5979** |
-| Recall | **0.4635** |
-| F1 Score | **0.5222** |
-| ROC-AUC | **0.9040** |
-| PR-AUC | **0.5369** |
+| **Precision** | **0.5979** |
+| **Recall** | **0.4635** |
+| **F1 Score** | **0.5222** |
+| **ROC-AUC** | **0.9040** |
+| **PR-AUC** | **0.5369** |
 
 ### Test Confusion Matrix
 
@@ -396,14 +436,14 @@ Fraud Risk Score = Model Probability × 100
 
 The validation-selected decision threshold of approximately `24.39` on the 0–100 risk scale is used as the anchor for risk segmentation.
 
-### Risk Bands
+### 🚦 Risk Bands
 
 | Risk Band | Risk Score | Recommended Action |
 |---|---:|---|
-| Low | < 12.20 | Approve / Normal Monitoring |
-| Medium | 12.20 – 24.39 | Enhanced Monitoring |
-| High | 24.39 – 48.79 | Manual Review |
-| Critical | ≥ 48.79 | Immediate Review / Step-up Verification |
+| 🟢 Low | < 12.20 | Approve / Normal Monitoring |
+| 🟡 Medium | 12.20 – 24.39 | Enhanced Monitoring |
+| 🟠 High | 24.39 – 48.79 | Manual Review |
+| 🔴 Critical | ≥ 48.79 | Immediate Review / Step-up Verification |
 
 The system deliberately avoids automatically blocking every Critical transaction because high-risk predictions can still include legitimate activity.
 
@@ -411,12 +451,12 @@ The system deliberately avoids automatically blocking every Critical transaction
 
 | Risk Band | Transactions | Actual Fraud Rate | Fraud Captured |
 |---|---:|---:|---:|
-| Low | 84,514 | 1.59% | 43.69% |
-| Medium | 1,677 | 18.31% | 9.96% |
-| High | 927 | 31.72% | 9.54% |
-| Critical | 1,463 | 77.58% | 36.81% |
+| 🟢 Low | 84,514 | 1.59% | 43.69% |
+| 🟡 Medium | 1,677 | 18.31% | 9.96% |
+| 🟠 High | 927 | 31.72% | 9.54% |
+| 🔴 Critical | 1,463 | 77.58% | 36.81% |
 
-The **High + Critical** bands represented only about **2.70% of test transactions** while capturing approximately **46.35% of all fraud cases**.
+> **The High + Critical bands represented only about 2.70% of test transactions while capturing approximately 46.35% of all fraud cases.**
 
 This makes the system useful for prioritizing limited investigation capacity rather than treating every transaction equally.
 
@@ -525,7 +565,7 @@ The test suite verifies:
 Latest test result:
 
 ```text
-8 passed
+✅ 8 passed
 ```
 
 A known fraud transaction is also used as a regression test to ensure that model behavior remains consistent after production changes.
@@ -573,9 +613,9 @@ Operational PSI interpretation:
 
 | PSI | Monitoring Status |
 |---:|---|
-| < 0.10 | Stable |
-| 0.10 – 0.25 | Moderate Drift |
-| ≥ 0.25 | Significant Drift |
+| < 0.10 | 🟢 Stable |
+| 0.10 – 0.25 | 🟡 Moderate Drift |
+| ≥ 0.25 | 🔴 Significant Drift |
 
 Using the final chronological 15% as a pseudo-production period, the monitor detected:
 
@@ -656,7 +696,7 @@ docker compose down
 
 Both services are deployed on **Railway** using Docker-based deployments.
 
-### Public Services
+### 🌐 Public Services
 
 **Streamlit Dashboard**
 
@@ -738,14 +778,16 @@ real-time-fraud-detection-platform/
 
 ### Main Components
 
-- `src/inference.py` — production preprocessing, model inference, risk scoring, and SHAP explanation logic.
-- `api/main.py` — FastAPI REST service exposing health, prediction, and explanation endpoints.
-- `dashboard/app.py` — Streamlit interface for interactive fraud-risk analysis.
-- `models/` — serialized production model and preprocessing artifacts.
-- `tests/` — automated regression, preprocessing, inference, and API tests.
-- `monitoring/` — PSI-based production data-drift monitoring utilities.
-- `mlflow_tracking/` — MLflow experiment logging for the selected production model.
-- `sample_data/` — known fraud transaction used for demonstration and regression verification.
+| Path | Description |
+|---|---|
+| `src/inference.py` | production preprocessing, model inference, risk scoring, and SHAP explanation logic |
+| `api/main.py` | FastAPI REST service exposing health, prediction, and explanation endpoints |
+| `dashboard/app.py` | Streamlit interface for interactive fraud-risk analysis |
+| `models/` | serialized production model and preprocessing artifacts |
+| `tests/` | automated regression, preprocessing, inference, and API tests |
+| `monitoring/` | PSI-based production data-drift monitoring utilities |
+| `mlflow_tracking/` | MLflow experiment logging for the selected production model |
+| `sample_data/` | known fraud transaction used for demonstration and regression verification |
 
 ---
 
@@ -821,7 +863,7 @@ python -m pytest -v
 Current V1 test suite:
 
 ```text
-8 passed
+✅ 8 passed
 ```
 
 ---
@@ -832,9 +874,9 @@ The FastAPI backend exposes three main endpoints:
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/health` | Service health check |
-| POST | `/predict` | Fraud-risk prediction |
-| POST | `/explain` | SHAP explanation |
+| `GET` | `/health` | Service health check |
+| `POST` | `/predict` | Fraud-risk prediction |
+| `POST` | `/explain` | SHAP explanation |
 
 ### Prediction Request
 
@@ -932,24 +974,24 @@ The current V1 drift monitor tracks a selected representative subset of features
 
 Potential improvements include:
 
-- automated scheduled drift monitoring,
-- alerting when PSI exceeds operational thresholds,
-- prediction-distribution monitoring,
-- delayed-label performance monitoring,
-- concept-drift detection,
-- automated retraining pipelines,
-- model registry and model-version promotion,
-- CI/CD with GitHub Actions,
-- stronger cloud observability,
-- Prometheus/Grafana monitoring,
-- expanded feature-level drift coverage,
-- advanced probability calibration,
-- cost-sensitive threshold optimization,
-- champion/challenger model evaluation,
-- private service-to-service networking,
-- authentication and API rate limiting,
-- persistent production inference logging,
-- production database integration.
+- [ ] automated scheduled drift monitoring
+- [ ] alerting when PSI exceeds operational thresholds
+- [ ] prediction-distribution monitoring
+- [ ] delayed-label performance monitoring
+- [ ] concept-drift detection
+- [ ] automated retraining pipelines
+- [ ] model registry and model-version promotion
+- [ ] CI/CD with GitHub Actions
+- [ ] stronger cloud observability
+- [ ] Prometheus/Grafana monitoring
+- [ ] expanded feature-level drift coverage
+- [ ] advanced probability calibration
+- [ ] cost-sensitive threshold optimization
+- [ ] champion/challenger model evaluation
+- [ ] private service-to-service networking
+- [ ] authentication and API rate limiting
+- [ ] persistent production inference logging
+- [ ] production database integration
 
 ---
 
@@ -995,7 +1037,7 @@ The central design objective was to balance **model performance, interpretabilit
 
 ## Repository
 
-GitHub:  
+GitHub:
 https://github.com/Satyamsoni07/real-time-fraud-detection-platform
 
 ---
@@ -1003,3 +1045,9 @@ https://github.com/Satyamsoni07/real-time-fraud-detection-platform
 ## Author
 
 Built as an end-to-end machine learning engineering project focused on fraud detection, explainability, deployment, and MLOps.
+
+<div align="center">
+
+⭐ *If this project is useful or interesting, consider starring the repository.* ⭐
+
+</div>
