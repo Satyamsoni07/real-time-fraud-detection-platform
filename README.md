@@ -62,13 +62,13 @@ The platform was built using the **IEEE-CIS Fraud Detection dataset** and follow
 ## Live Demo
 
 ### 🖥️ Fraud Risk Intelligence Dashboard
-[Open Live Streamlit Application](https://alert-solace-production-c829.up.railway.app)
+[Open Live Streamlit Application](http://localhost:8510/)
 
 ### ⚙️ FastAPI Backend
-[Open Interactive API Documentation](https://real-time-fraud-detection-platform-production.up.railway.app/docs)
+[Open Interactive API Documentation](http://localhost:8510/)
 
 ### 💚 API Health Check
-[Check API Status](https://real-time-fraud-detection-platform-production.up.railway.app/health)
+[Check API Status](http://localhost:8510/)
 
 ---
 
